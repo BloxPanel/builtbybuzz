@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en-US">
 <head>
@@ -40,7 +39,7 @@
 
   <meta
     property="og:description"
-    content="Discover free developer tools, visual website building with Onyx Studio, Discord security with Onyx Security, and affordable static website hosting."
+    content="Discover free developer tools, visual website building with Onyx Studio, Discord security with Onyx Security, and affordable static hosting."
   >
 
   <meta
@@ -230,18 +229,13 @@
       font-size: 16px;
       font-weight: 600;
       color: var(--text-nav);
-      transition: background 0.2s;
+      background: transparent;
+      transition: background 0.2s, color 0.2s;
     }
 
     .nav-links a:hover {
       color: var(--text);
       background: var(--surface-nav-hover);
-    }
-
-    .nav-links .hosting-link {
-      color: var(--accent-text);
-      background: var(--surface-accent);
-      box-shadow: inset 2px 0 var(--accent);
     }
 
     /* Hero */
@@ -437,7 +431,11 @@
       justify-content: space-between;
       gap: 30px;
       padding: 38px;
-      background: linear-gradient(100deg, var(--hosting-start), var(--hosting-end));
+      background: linear-gradient(
+        100deg,
+        var(--hosting-start),
+        var(--hosting-end)
+      );
       border: 1px solid var(--hosting-border);
       border-radius: 16px;
     }
@@ -686,12 +684,12 @@
           <path d="m8 17-5-5 5-5"></path>
           <path d="m16 7 5 5-5 5"></path>
         </svg>
-        BuiltBy<span class="brand-accent">Buzz</span>
+        <span>BuiltBy<span class="brand-accent">Buzz</span></span>
       </a>
 
       <div class="nav-links">
         <a href="#projects">Projects</a>
-        <a href="/hosting/" class="hosting-link">Hosting</a>
+        <a href="/hosting/">Hosting</a>
         <a href="#about">About</a>
       </div>
 
@@ -719,6 +717,7 @@
         </p>
 
         <div class="hero-actions">
+
           <a href="#projects" class="button button-primary">
             Explore Projects &rarr;
           </a>
@@ -726,6 +725,7 @@
           <a href="#about" class="button button-secondary">
             About BuiltByBuzz
           </a>
+
         </div>
 
       </div>
@@ -747,6 +747,7 @@
 
           <!-- Onyx Studio -->
           <article class="project-card">
+
             <div class="project-icon">
               <img
                 src="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/panels-top-left.svg"
@@ -765,10 +766,12 @@
             <a class="project-link" href="/onyx-studio">
               Explore project &rarr;
             </a>
+
           </article>
 
           <!-- Onyx Security -->
           <article class="project-card">
+
             <div class="project-icon">
               <img
                 src="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/shield-check.svg"
@@ -787,10 +790,12 @@
             <a class="project-link" href="/onyx-security">
               Explore project &rarr;
             </a>
+
           </article>
 
           <!-- BuiltByBuzz Hosting -->
           <article class="project-card">
+
             <div class="project-icon">
               <img
                 src="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/server.svg"
@@ -812,18 +817,22 @@
             <a class="project-link" href="/hosting/">
               Explore hosting &rarr;
             </a>
+
           </article>
 
         </div>
+
       </div>
     </section>
 
     <!-- Hosting feature -->
     <section class="hosting-feature">
       <div class="container">
+
         <div class="hosting-card">
 
           <div class="hosting-content">
+
             <span class="status-label">
               Hosting Coming Soon
             </span>
@@ -838,21 +847,26 @@
               <span class="hosting-price">$10/year</span>,
               with a one-time lifetime plan also planned.
             </p>
+
           </div>
 
           <div class="hosting-actions">
+
             <a href="/hosting/" class="button button-primary">
               Explore Hosting &rarr;
             </a>
+
           </div>
 
         </div>
+
       </div>
     </section>
 
     <!-- About -->
     <section id="about" class="about">
       <div class="container">
+
         <div class="about-card">
 
           <h2>
@@ -867,11 +881,12 @@
             the goal is simple: build things worth using.
           </p>
 
-          <a href="/more" class="button button-secondary">
+          <a href="/more/" class="button button-secondary">
             More About BuiltByBuzz &rarr;
           </a>
 
         </div>
+
       </div>
     </section>
 
@@ -880,6 +895,7 @@
   <!-- Footer -->
   <footer>
     <div class="container footer-inner">
+
       <span>&copy; 2026 BuiltByBuzz. All Rights Reserved.</span>
 
       <span>Independent Development Studio</span>
@@ -888,6 +904,7 @@
         <a href="/hosting/">Hosting</a>
         <a href="#projects">Back to Projects &uarr;</a>
       </div>
+
     </div>
   </footer>
 
