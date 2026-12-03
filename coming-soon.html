@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coming Soon | BuiltByBuzz</title>
+  <meta name="theme-color" content="#0d111b" />
+  <style>
+    :root {
+      --bg: #0d111b;
+      --surface: #171f2d;
+      --surface-button: #1b2432;
+      --surface-button-hover: #253246;
+      --surface-accent: #342e24;
+      --text: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #7d8ba0;
+      --text-button: #dbe2eb;
+      --accent: #e6af45;
+      --accent-hover: #f2bf60;
+      --accent-border: #f0c062;
+      --accent-text: #edc16b;
+      --accent-foreground: #231c12;
+      --accent-subtle-border: #5b4627;
+      --border: #2b3546;
+      --border-button: #354154;
+      --highlight-start: #252722;
+      --highlight-end: #19222c;
+      --highlight-border: #414036;
+      --checkmark: #6ee7b7;
+      --focus: #e6af45;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a:focus-visible,
+    input:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    /* Header */
+    header {
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-accent {
+      color: var(--accent);
+    }
+
+    .nav-badge {
+      color: var(--accent-text);
+      background: var(--surface-accent);
+      box-shadow: inset 2px 0 var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+
+    /* Main Content */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 64px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .eyebrow {
+      color: var(--accent-text);
+      background: var(--surface-accent);
+      border: 1px solid var(--accent-subtle-border);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      border-radius: 24px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    .description {
+      margin: 0 0 36px;
+      color: var(--text-secondary);
+      font-size: 16px;
+      line-height: 1.6;
+      max-width: 540px;
+    }
+
+    /* Notify Card */
+    .notify-card {
+      width: 100%;
+      background: linear-gradient(100deg, var(--highlight-start), var(--highlight-end));
+      border: 1px solid var(--highlight-border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 32px;
+    }
+
+    .notify-form {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .notify-input {
+      flex: 1;
+      min-width: 220px;
+      background: var(--surface);
+      border: 1px solid var(--border-button);
+      border-radius: 8px;
+      padding: 12px 16px;
+      color: var(--text);
+      font-size: 15px;
+    }
+
+    .notify-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .notify-button {
+      background: var(--accent);
+      color: var(--accent-foreground);
+      border: 1px solid var(--accent-border);
+      border-radius: 8px;
+      padding: 12px 24px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .notify-button:hover {
+      background: var(--accent-hover);
+    }
+
+    .form-status {
+      margin: 12px 0 0;
+      font-size: 13px;
+      color: var(--checkmark);
+      display: none;
+    }
+
+    /* Feature Pills */
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      color: var(--text-button);
+      font-size: 13px;
+    }
+
+    .features li {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .checkmark {
+      color: var(--checkmark);
+      font-weight: 700;
+    }
+
+    /* Footer */
+    footer {
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    footer a:hover {
+      color: var(--accent);
+    }
+
+    .lucide-icon {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      background-color: currentColor;
+      mask: url("https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/code.svg") center/contain no-repeat;
+      -webkit-mask: url("https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/code.svg") center/contain no-repeat;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .notify-button,
+      footer a {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a class="brand" href="/">
+      <span class="lucide-icon" aria-hidden="true"></span>
+      <span>BuiltBy<span class="brand-accent">Buzz</span></span>
+    </a>
+    <span class="nav-badge">Launching Soon</span>
+  </header>
+
+  <main>
+    <div class="eyebrow">In Development</div>
+    <h1>Something New Is Building</h1>
+    <p class="description">
+      We're putting the finishing touches on our next release. Drop your email below to get early access and launch updates.
+    </p>
+
+    <div class="notify-card">
+      <form class="notify-form" onsubmit="handleNotify(event)">
+        <input
+          class="notify-input"
+          type="email"
+          placeholder="you@example.com"
+          aria-label="Email address"
+          required
+        />
+        <button class="notify-button" type="submit">Notify Me</button>
+      </form>
+      <p class="form-status" id="status">Thanks! You're on the early-access list.</p>
+    </div>
+
+    <ul class="features">
+      <li><span class="checkmark">✓</span> Fast Static Architecture</li>
+      <li><span class="checkmark">✓</span> Free SSL & Subdomains</li>
+      <li><span class="checkmark">✓</span> Starting at $10/year</li>
+    </ul>
+  </main>
+
+  <footer>
+    <span>© 2026 BuiltByBuzz. All rights reserved.</span>
+    <a href="mailto:hello@builtbybuzz.dev">Contact Us</a>
+  </footer>
+
+  <script>
+    function handleNotify(e) {
+      e.preventDefault();
+      const status = document.getElementById('status');
+      status.style.display = 'block';
+      e.target.reset();
+    }
+  </script>
+
+</body>
+</html>
