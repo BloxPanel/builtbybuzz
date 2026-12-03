@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Coming Soon | BuiltByBuzz</title>
+  <title>We're Working on Something Amazing | BuiltByBuzz</title>
   <meta name="theme-color" content="#0d111b" />
   <style>
     :root {
@@ -45,9 +45,7 @@
       flex-direction: column;
     }
 
-    a:focus-visible,
-    input:focus-visible,
-    button:focus-visible {
+    a:focus-visible {
       outline: 3px solid var(--focus);
       outline-offset: 3px;
     }
@@ -78,23 +76,24 @@
       color: var(--accent);
     }
 
-    .nav-badge {
+    .nav-active {
       color: var(--accent-text);
       background: var(--surface-accent);
       box-shadow: inset 2px 0 var(--accent);
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
-      padding: 8px 14px;
+      padding: 10px 16px;
       border-radius: 8px;
+      text-decoration: none;
     }
 
     /* Main Content */
     main {
       flex: 1;
       width: 100%;
-      max-width: 680px;
+      max-width: 560px;
       margin: 0 auto;
-      padding: 64px 24px;
+      padding: 48px 24px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -108,108 +107,153 @@
       border: 1px solid var(--accent-subtle-border);
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
       padding: 8px 16px;
       border-radius: 24px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     h1 {
-      margin: 0 0 16px;
-      font-size: clamp(2rem, 5vw, 2.75rem);
-      line-height: 1.2;
+      margin: 0 0 12px;
+      font-size: clamp(1.75rem, 4.5vw, 2.35rem);
+      line-height: 1.25;
       font-weight: 700;
     }
 
-    .description {
-      margin: 0 0 36px;
+    .subtitle {
+      margin: 0 0 28px;
       color: var(--text-secondary);
-      font-size: 16px;
+      font-size: 15px;
       line-height: 1.6;
-      max-width: 540px;
     }
 
-    /* Notify Card */
-    .notify-card {
+    /* Selected Plan Card */
+    .plan-box {
       width: 100%;
-      background: linear-gradient(100deg, var(--highlight-start), var(--highlight-end));
-      border: 1px solid var(--highlight-border);
-      border-radius: 16px;
-      padding: 28px;
-      margin-bottom: 32px;
-    }
-
-    .notify-form {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .notify-input {
-      flex: 1;
-      min-width: 220px;
       background: var(--surface);
-      border: 1px solid var(--border-button);
-      border-radius: 8px;
-      padding: 12px 16px;
-      color: var(--text);
-      font-size: 15px;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      text-align: left;
+      margin-bottom: 24px;
     }
 
-    .notify-input::placeholder {
-      color: var(--text-muted);
+    .plan-box.lifetime {
+      background: var(--surface-accent);
+      border-color: var(--accent-border);
     }
 
-    .notify-button {
-      background: var(--accent);
-      color: var(--accent-foreground);
-      border: 1px solid var(--accent-border);
-      border-radius: 8px;
-      padding: 12px 24px;
-      font-size: 15px;
+    .selected-badge {
+      display: inline-block;
+      font-size: 11px;
       font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-text);
+      margin-bottom: 8px;
     }
 
-    .notify-button:hover {
-      background: var(--accent-hover);
-    }
-
-    .form-status {
-      margin: 12px 0 0;
-      font-size: 13px;
-      color: var(--checkmark);
-      display: none;
-    }
-
-    /* Feature Pills */
-    .features {
+    .plan-header {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 16px;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .plan-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .plan-price {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .plan-price span {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .plan-perks {
       list-style: none;
       margin: 0;
       padding: 0;
-      color: var(--text-button);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
       font-size: 13px;
+      color: var(--text-button);
     }
 
-    .features li {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 14px;
+    .plan-perks li {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
 
     .checkmark {
       color: var(--checkmark);
       font-weight: 700;
+    }
+
+    /* Presave CTA Card */
+    .presave-card {
+      width: 100%;
+      background: linear-gradient(100deg, var(--highlight-start), var(--highlight-end));
+      border: 1px solid var(--highlight-border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .presave-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .btn-go {
+      width: 100%;
+      max-width: 240px;
+      padding: 13px 24px;
+      background: var(--accent);
+      color: var(--accent-foreground);
+      border: 1px solid var(--accent-border);
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s ease;
+    }
+
+    .btn-go:hover {
+      background: var(--accent-hover);
+    }
+
+    .back-link {
+      color: var(--text-muted);
+      font-size: 13px;
+      text-decoration: none;
+      padding: 6px 12px;
+      transition: color 0.2s ease;
+    }
+
+    .back-link:hover {
+      color: var(--accent);
     }
 
     /* Footer */
@@ -231,7 +275,6 @@
     footer a {
       color: var(--text-muted);
       text-decoration: none;
-      transition: color 0.2s ease;
     }
 
     footer a:hover {
@@ -240,16 +283,31 @@
 
     .lucide-icon {
       display: inline-block;
+      flex-shrink: 0;
       width: 18px;
       height: 18px;
       background-color: currentColor;
-      mask: url("https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/code.svg") center/contain no-repeat;
-      -webkit-mask: url("https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/code.svg") center/contain no-repeat;
+      mask-position: center;
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+    }
+
+    .icon-code {
+      mask-image: url("https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/code.svg");
+      -webkit-mask-image: url("https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/code.svg");
+    }
+
+    .icon-arrow {
+      mask-image: url("https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/arrow-right.svg");
+      -webkit-mask-image: url("https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/arrow-right.svg");
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .notify-button,
-      footer a {
+      .btn-go,
+      .back-link {
         transition: none;
       }
     }
@@ -259,51 +317,71 @@
 
   <header>
     <a class="brand" href="/">
-      <span class="lucide-icon" aria-hidden="true"></span>
+      <span class="lucide-icon icon-code" aria-hidden="true"></span>
       <span>BuiltBy<span class="brand-accent">Buzz</span></span>
     </a>
-    <span class="nav-badge">Launching Soon</span>
+    <a class="nav-active" href="/hosting">Hosting</a>
   </header>
 
   <main>
-    <div class="eyebrow">In Development</div>
-    <h1>Something New Is Building</h1>
-    <p class="description">
-      We're putting the finishing touches on our next release. Drop your email below to get early access and launch updates.
+    <div class="eyebrow">Coming Soon</div>
+    <h1>We're working on something amazing</h1>
+    <p class="subtitle">
+      BuiltByBuzz Hosting is currently in final prep. Here's the plan you selected:
     </p>
 
-    <div class="notify-card">
-      <form class="notify-form" onsubmit="handleNotify(event)">
-        <input
-          class="notify-input"
-          type="email"
-          placeholder="you@example.com"
-          aria-label="Email address"
-          required
-        />
-        <button class="notify-button" type="submit">Notify Me</button>
-      </form>
-      <p class="form-status" id="status">Thanks! You're on the early-access list.</p>
+    <div class="plan-box" id="plan-card">
+      <span class="selected-badge">Selected Plan</span>
+      <div class="plan-header">
+        <span class="plan-title" id="plan-name">Annual</span>
+        <div class="plan-price" id="plan-price">$10 <span>per year</span></div>
+      </div>
+      <ul class="plan-perks" id="plan-perks">
+        <li><span class="checkmark">✓</span> Your own subdomain</li>
+        <li><span class="checkmark">✓</span> HTTPS</li>
+        <li><span class="checkmark">✓</span> Static files</li>
+      </ul>
     </div>
 
-    <ul class="features">
-      <li><span class="checkmark">✓</span> Fast Static Architecture</li>
-      <li><span class="checkmark">✓</span> Free SSL & Subdomains</li>
-      <li><span class="checkmark">✓</span> Starting at $10/year</li>
-    </ul>
+    <div class="presave-card">
+      <h2 class="presave-title">Still interested? Presave your website now!</h2>
+      <a class="btn-go" id="go-button" href="https://hosting.builtbybuzz.dev">
+        <span>Go</span>
+        <span class="lucide-icon icon-arrow" aria-hidden="true"></span>
+      </a>
+    </div>
+
+    <a class="back-link" href="/hosting">← Choose a different plan</a>
   </main>
 
   <footer>
-    <span>© 2026 BuiltByBuzz. All rights reserved.</span>
-    <a href="mailto:hello@builtbybuzz.dev">Contact Us</a>
+    <span>© 2026 BuiltByBuzz</span>
+    <a href="https://builtbybuzz.dev">builtbybuzz.dev</a>
   </footer>
 
   <script>
-    function handleNotify(e) {
-      e.preventDefault();
-      const status = document.getElementById('status');
-      status.style.display = 'block';
-      e.target.reset();
+    const params = new URLSearchParams(window.location.search);
+    const plan = params.get('plan');
+
+    const card = document.getElementById('plan-card');
+    const planName = document.getElementById('plan-name');
+    const planPrice = document.getElementById('plan-price');
+    const planPerks = document.getElementById('plan-perks');
+    const goButton = document.getElementById('go-button');
+
+    if (plan === 'lifetime') {
+      card.classList.add('lifetime');
+      planName.textContent = 'Lifetime';
+      planPrice.innerHTML = '$60 <span>one-time payment</span>';
+      planPerks.innerHTML = `
+        <li><span class="checkmark">✓</span> Your own subdomain</li>
+        <li><span class="checkmark">✓</span> HTTPS Protected</li>
+        <li><span class="checkmark">✓</span> Static Files</li>
+        <li><span class="checkmark">✓</span> No annual renewal</li>
+      `;
+      goButton.href = 'https://hosting.builtbybuzz.dev?plan=lifetime';
+    } else {
+      goButton.href = 'https://hosting.builtbybuzz.dev?plan=annual';
     }
   </script>
 
