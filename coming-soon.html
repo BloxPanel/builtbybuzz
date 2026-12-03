@@ -27,7 +27,6 @@
       --highlight-start: #252722;
       --highlight-end: #19222c;
       --highlight-border: #414036;
-      --checkmark: #6ee7b7;
       --focus: #e6af45;
     }
 
@@ -93,7 +92,7 @@
       width: 100%;
       max-width: 560px;
       margin: 0 auto;
-      padding: 48px 24px;
+      padding: 64px 24px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -113,92 +112,17 @@
     }
 
     h1 {
-      margin: 0 0 12px;
-      font-size: clamp(1.75rem, 4.5vw, 2.35rem);
+      margin: 0 0 14px;
+      font-size: clamp(1.85rem, 5vw, 2.5rem);
       line-height: 1.25;
       font-weight: 700;
     }
 
     .subtitle {
-      margin: 0 0 28px;
+      margin: 0 0 32px;
       color: var(--text-secondary);
-      font-size: 15px;
+      font-size: 16px;
       line-height: 1.6;
-    }
-
-    /* Selected Plan Card */
-    .plan-box {
-      width: 100%;
-      background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 16px;
-      padding: 22px 24px;
-      text-align: left;
-      margin-bottom: 24px;
-    }
-
-    .plan-box.lifetime {
-      background: var(--surface-accent);
-      border-color: var(--accent-border);
-    }
-
-    .selected-badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--accent-text);
-      margin-bottom: 8px;
-    }
-
-    .plan-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 14px;
-    }
-
-    .plan-title {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .plan-price {
-      font-size: 22px;
-      font-weight: 700;
-    }
-
-    .plan-price span {
-      font-size: 12px;
-      font-weight: 400;
-      color: var(--text-secondary);
-    }
-
-    .plan-perks {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 13px;
-      color: var(--text-button);
-    }
-
-    .plan-perks li {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .checkmark {
-      color: var(--checkmark);
-      font-weight: 700;
     }
 
     /* Presave CTA Card */
@@ -207,17 +131,17 @@
       background: linear-gradient(100deg, var(--highlight-start), var(--highlight-end));
       border: 1px solid var(--highlight-border);
       border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 16px;
+      padding: 28px 24px;
+      margin-bottom: 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
     }
 
     .presave-title {
       margin: 0;
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 700;
       color: var(--text);
     }
@@ -327,63 +251,24 @@
     <div class="eyebrow">Coming Soon</div>
     <h1>We're working on something amazing</h1>
     <p class="subtitle">
-      BuiltByBuzz Hosting is currently in final prep. Here's the plan you selected:
+      BuiltByBuzz Hosting isn't quite ready for public launch yet, so plans aren't open for checkout just yet.
     </p>
-
-    <div class="plan-box" id="plan-card">
-      <span class="selected-badge">Selected Plan</span>
-      <div class="plan-header">
-        <span class="plan-title" id="plan-name">Annual</span>
-        <div class="plan-price" id="plan-price">$10 <span>per year</span></div>
-      </div>
-      <ul class="plan-perks" id="plan-perks">
-        <li><span class="checkmark">✓</span> Your own subdomain</li>
-        <li><span class="checkmark">✓</span> HTTPS</li>
-        <li><span class="checkmark">✓</span> Static files</li>
-      </ul>
-    </div>
 
     <div class="presave-card">
       <h2 class="presave-title">Still interested? Presave your website now!</h2>
-      <a class="btn-go" id="go-button" href="https://hosting.builtbybuzz.dev">
+      <a class="btn-go" href="https://hosting.builtbybuzz.dev/dashboard/sites">
         <span>Go</span>
         <span class="lucide-icon icon-arrow" aria-hidden="true"></span>
       </a>
     </div>
 
-    <a class="back-link" href="/hosting">← Choose a different plan</a>
+    <a class="back-link" href="/hosting">← Back to Hosting</a>
   </main>
 
   <footer>
     <span>© 2026 BuiltByBuzz</span>
     <a href="https://builtbybuzz.dev">builtbybuzz.dev</a>
   </footer>
-
-  <script>
-    const params = new URLSearchParams(window.location.search);
-    const plan = params.get('plan');
-
-    const card = document.getElementById('plan-card');
-    const planName = document.getElementById('plan-name');
-    const planPrice = document.getElementById('plan-price');
-    const planPerks = document.getElementById('plan-perks');
-    const goButton = document.getElementById('go-button');
-
-    if (plan === 'lifetime') {
-      card.classList.add('lifetime');
-      planName.textContent = 'Lifetime';
-      planPrice.innerHTML = '$60 <span>one-time payment</span>';
-      planPerks.innerHTML = `
-        <li><span class="checkmark">✓</span> Your own subdomain</li>
-        <li><span class="checkmark">✓</span> HTTPS Protected</li>
-        <li><span class="checkmark">✓</span> Static Files</li>
-        <li><span class="checkmark">✓</span> No annual renewal</li>
-      `;
-      goButton.href = 'https://hosting.builtbybuzz.dev?plan=lifetime';
-    } else {
-      goButton.href = 'https://hosting.builtbybuzz.dev?plan=annual';
-    }
-  </script>
 
 </body>
 </html>
