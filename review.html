@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>BuiltByBuzz | Independent Development Studio</title>
+	<style>
+		:root {
+			--bg: #0D111B;
+			--accent: #E6AF45;
+			--text: #F8FAFC;
+			--secondary: #AAB8CC;
+			--muted: #9CAAC1;
+			--border: #2B3545;
+			--max-width: 1300px;
+		}
+		* { box-sizing: border-box; }
+		body {
+			min-height: 100vh;
+			margin: 0;
+			display: flex;
+			flex-direction: column;
+			background: var(--bg);
+			color: var(--text);
+			font-family: Arial, system-ui, sans-serif;
+			line-height: 1.65;
+		}
+		a { color: inherit; text-decoration: none; }
+		a:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; border-radius: 4px; }
+		.navbar { border-bottom: 1px solid var(--border); }
+		.nav-inner, .footer-inner {
+			width: min(calc(100% - 40px), var(--max-width));
+			margin: 0 auto;
+		}
+		.nav-inner {
+			min-height: 78px;
+			display: flex;
+			align-items: flex-start;
+			justify-content: space-between;
+			gap: 20px;
+		}
+		.brand {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			padding: 15px 12px;
+			color: var(--text);
+			font-size: 21px;
+			font-weight: 700;
+			white-space: nowrap;
+		}
+		.brand-mark {
+			width: 21px;
+			height: 21px;
+			flex-shrink: 0;
+			fill: none;
+			stroke: currentColor;
+			stroke-width: 1.8;
+			stroke-linecap: round;
+			stroke-linejoin: round;
+		}
+		.brand-accent, .nav-links a:hover, .footer-links a:hover { color: var(--accent); }
+		.nav-links { display: flex; gap: 12px; flex-wrap: wrap; }
+		.nav-links a {
+			min-height: 56px;
+			display: flex;
+			align-items: center;
+			padding: 15px 18px;
+			border-radius: 10px;
+			color: var(--secondary);
+			font-weight: 600;
+		}
+		.nav-links a:hover { background: rgba(230, 175, 69, .12); }
+		main { flex: 1; }
+		.trustpilot-widget { margin-top: 250px; }
+		.footer { padding: 0 0 26px; }
+		.footer-inner {
+			display: flex;
+			justify-content: space-between;
+			flex-wrap: wrap;
+			gap: 16px;
+			border-top: 1px solid var(--border);
+			padding-top: 22px;
+			color: var(--muted);
+			font-size: 14px;
+		}
+		.footer-links { display: flex; gap: 20px; }
+		@media (max-width: 750px) {
+			.nav-inner { align-items: center; flex-wrap: wrap; gap: 4px; padding-bottom: 10px; }
+			.brand { padding: 10px 0; }
+			.nav-links { gap: 4px; }
+			.nav-links a { min-height: 40px; padding: 8px 10px; font-size: 14px; }
+			.footer-inner { justify-content: center; text-align: center; }
+		}
+	</style>
+
+    <!-- TrustBox script -->
+    <script type="text/javascript" src="//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" async></script>
+    <!-- End TrustBox script -->
+</head>
+<body>
+	<header class="navbar">
+		<nav class="nav-inner" aria-label="Main navigation">
+			<a class="brand" href="/" aria-label="BuiltByBuzz home">
+				<svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 17-5-5 5-5m8 0 5 5-5 5"/></svg>
+				<span>BuiltBy<span class="brand-accent">Buzz</span></span>
+			</a>
+			<div class="nav-links">
+				<a href="/">Home</a>
+				<a href="/#projects">Projects</a>
+				<a href="/hosting/">Hosting</a>
+				<a href="/more">About</a>
+			</div>
+		</nav>
+	</header>
+
+	<main aria-label="Main content">
+        <!-- TrustBox widget - Review Collector -->
+    <div class="trustpilot-widget" data-locale="en-US" data-template-id="56278e9abfbbba0bdcd568bc" data-businessunit-id="6b123435f21a16086d8676dc" data-style-height="100px" data-style-width="100%">
+    <a href="https://www.trustpilot.com/review/builtbybuzz.dev" target="_blank" rel="noopener">Trustpilot</a>
+    </div>
+    <!-- End TrustBox widget -->
+    </main>
+
+
+	<footer class="footer">
+		<div class="footer-inner">
+			<span>© 2026 BuiltByBuzz. All Rights Reserved.</span>
+			<span>Independent Development Studio</span>
+			<div class="footer-links">
+				<a href="/hosting/">Hosting</a>
+				<a href="/">Back to Home</a>
+			</div>
+		</div>
+	</footer>
+</body>
+</html>
