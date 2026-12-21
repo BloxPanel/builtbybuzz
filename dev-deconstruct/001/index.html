@@ -1,0 +1,529 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>From Canvas to Code | Dev Deconstruct #001 | BuiltByBuzz</title>
+
+    <meta name="description" content="Explore how Onyx Website Studio transforms visual designs into standalone HTML documents.">
+
+    <meta name="theme-color" content="#0c0e12">
+
+    <!-- Dev Deconstruct Directory Metadata -->
+    <meta name="article-edition" content="001">
+    <meta name="article-title" content="From Canvas to Code">
+    <meta name="article-description" content="Discover how Onyx Website Studio transforms visual designs into standalone HTML documents, preserves layouts, and gives users ownership of their code.">
+    <meta name="article-date" content="2026-12-24">
+    <meta name="article-reading-time" content="5">
+    <meta name="article-status" content="published">
+
+    <!-- SEO -->
+    <link rel="canonical" href="https://builtbybuzz.dev/dev-deconstruct/001/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Dev Deconstruct #001 — From Canvas to Code">
+    <meta property="og:description" content="The engineering behind Onyx Website Studio's HTML export system.">
+    <meta property="og:url" content="https://builtbybuzz.dev/dev-deconstruct/001/">
+    <meta property="og:site_name" content="BuiltByBuzz">
+
+    <meta property="article:published_time" content="2026-12-24T09:00:00-06:00">
+    <meta property="article:author" content="BuiltByBuzz Engineering">
+
+    <!-- Social Media -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Dev Deconstruct #001 — From Canvas to Code">
+    <meta name="twitter:description" content="How Onyx turns visual designs into functional HTML.">
+
+    <!-- Shared Stylesheet -->
+    <link rel="stylesheet" href="/dev-deconstruct/article.css">
+</head>
+
+<body>
+
+    <!-- Site Navigation -->
+    <header class="site-header">
+        <nav class="navbar" aria-label="Main navigation">
+
+            <a href="/" class="brand">
+                BuiltBy<span>Buzz</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="https://hosting.builtbybuzz.dev/">Hosting</a>
+                <a href="/dev-deconstruct/">Dev Deconstruct</a>
+            </div>
+
+        </nav>
+    </header>
+
+    <main class="article-container">
+
+        <!-- Breadcrumbs -->
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/dev-deconstruct/">Dev Deconstruct</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">001</span>
+        </nav>
+
+        <article>
+
+            <!-- Article Header -->
+            <header class="article-header">
+
+                <span class="edition-label">
+                    Dev Deconstruct &middot; Edition 001
+                </span>
+
+                <h1>From Canvas to Code</h1>
+
+                <p class="article-description">
+                    Exploring the engineering behind Onyx Website
+                    Studio and how we bridge the gap between visual
+                    design and website development.
+                </p>
+
+                <div class="article-meta">
+
+                    <time datetime="2026-12-24">
+                        December 24, 2026
+                    </time>
+
+                    <span>BuiltByBuzz Engineering</span>
+                    <span>5 min read</span>
+
+                </div>
+
+            </header>
+
+            <!-- Article Body -->
+            <div class="article-content">
+
+                <p>
+                    Welcome to the first edition of Dev Deconstruct,
+                    a weekly series where we explore the technology,
+                    engineering decisions, and development challenges
+                    behind BuiltByBuzz.
+                </p>
+
+                <p>
+                    For our first edition, we're taking a closer look
+                    at Onyx Website Studio, our visual website builder
+                    currently in testing.
+                </p>
+
+                <p>
+                    One of the fundamental goals behind Onyx is to
+                    make website creation more accessible without
+                    sacrificing ownership of the finished product.
+                </p>
+
+                <p>
+                    But how does a collection of elements on a visual
+                    canvas become an actual website?
+                </p>
+
+                <h2 id="representing-a-website">
+                    01 &mdash; Representing a Website
+                </h2>
+
+                <p>
+                    Behind every visual element in Onyx is a structured
+                    representation of that element.
+                </p>
+
+                <p>
+                    Rather than treating the canvas as a static image,
+                    Onyx stores information about each component
+                    within a website project.
+                </p>
+
+                <p>
+                    This information includes:
+                </p>
+
+                <ul>
+                    <li>Element type</li>
+                    <li>Position and dimensions</li>
+                    <li>Text content</li>
+                    <li>Font family, size, and weight</li>
+                    <li>Foreground and background colors</li>
+                    <li>Padding, borders, and corner radius</li>
+                    <li>Opacity and text alignment</li>
+                    <li>Associated links and image URLs</li>
+                </ul>
+
+                <p>
+                    These properties allow the export engine to
+                    reconstruct a design without relying on a
+                    screenshot of the original canvas.
+                </p>
+
+                <div class="engineering-note">
+
+                    <span class="engineering-note-title">
+                        Engineering Note
+                    </span>
+
+                    <p>
+                        The visual canvas is an interface for editing
+                        structured website data. That data becomes
+                        the foundation of the exported website.
+                    </p>
+
+                </div>
+
+                <h2 id="translating-design">
+                    02 &mdash; Translating Design into HTML
+                </h2>
+
+                <p>
+                    Once a website is ready to be exported, Onyx
+                    processes the project through its HTML export
+                    engine.
+                </p>
+
+                <p>
+                    The engine examines each section and its child
+                    elements, converting them into corresponding
+                    HTML elements.
+                </p>
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Onyx Component</th>
+                                <th scope="col">HTML Output</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>Heading</td>
+                                <td><code>&lt;h2&gt;</code></td>
+                            </tr>
+
+                            <tr>
+                                <td>Text</td>
+                                <td><code>&lt;p&gt;</code></td>
+                            </tr>
+
+                            <tr>
+                                <td>Button</td>
+                                <td><code>&lt;a&gt;</code></td>
+                            </tr>
+
+                            <tr>
+                                <td>Image</td>
+                                <td><code>&lt;img&gt;</code></td>
+                            </tr>
+
+                            <tr>
+                                <td>Divider</td>
+                                <td><code>&lt;div&gt;</code></td>
+                            </tr>
+
+                            <tr>
+                                <td>Section</td>
+                                <td><code>&lt;section&gt;</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <p>
+                    Each component is assigned CSS properties based
+                    on its original design configuration.
+                </p>
+
+                <p>
+                    Positioning, dimensions, typography, colors,
+                    and other visual properties are translated into
+                    CSS so the exported website can retain the
+                    appearance of the original design.
+                </p>
+
+                <p>
+                    The overall process can be represented as:
+                </p>
+
+                <pre><code>Onyx Visual Editor
+        |
+        v
+Structured Project Data
+        |
+        v
+HTML Export Engine
+        |
+        v
+HTML + CSS + JavaScript
+        |
+        v
+Exported Website</code></pre>
+
+                <p>
+                    This approach allows the exported website to
+                    operate independently of the Onyx editing
+                    interface.
+                </p>
+
+                <h2 id="security">
+                    03 &mdash; Security During Export
+                </h2>
+
+                <p>
+                    Generating HTML from user-controlled content
+                    introduces important security considerations.
+                </p>
+
+                <p>
+                    The export engine includes several safeguards
+                    designed to reduce the risk of unintended
+                    markup and unsafe content being introduced
+                    during export.
+                </p>
+
+                <h3>HTML Escaping</h3>
+
+                <p>
+                    User-provided text is processed through an
+                    escaping function before being inserted into
+                    the generated document.
+                </p>
+
+                <p>
+                    For example, characters that would otherwise
+                    be interpreted as HTML markup are converted
+                    into their corresponding HTML entities.
+                </p>
+
+                <pre><code>const escapeHtml = (value: string): string =&gt;
+    value.replace(/[&amp;&lt;&gt;"']/g, character =&gt; ({
+        '&amp;': '&amp;amp;',
+        '&lt;': '&amp;lt;',
+        '&gt;': '&amp;gt;',
+        '"': '&amp;quot;',
+        "'": '&amp;#39;',
+    })[character] ?? character);</code></pre>
+
+                <h3>URL Validation</h3>
+
+                <p>
+                    URLs are checked before being assigned to
+                    links or images.
+                </p>
+
+                <p>
+                    The current exporter permits HTTP and HTTPS
+                    URLs, along with mailto links for non-image
+                    components. Unsupported or invalid URLs
+                    are rejected.
+                </p>
+
+                <h3>Property Validation</h3>
+
+                <p>
+                    Additional safeguards include numeric
+                    constraints, color validation, and a list
+                    of permitted font families.
+                </p>
+
+                <p>
+                    Numeric constraints help prevent properties
+                    such as dimensions, font sizes, and padding
+                    from exceeding their intended ranges.
+                </p>
+
+                <div class="engineering-note">
+
+                    <span class="engineering-note-title">
+                        Engineering Note
+                    </span>
+
+                    <p>
+                        These safeguards are part of the current
+                        export implementation. They are not a
+                        guarantee against every possible security
+                        issue, and continued validation and testing
+                        remain important throughout development.
+                    </p>
+
+                </div>
+
+                <h2 id="screen-sizes">
+                    04 &mdash; Preserving Designs Across Screen Sizes
+                </h2>
+
+                <p>
+                    A website designed on a desktop canvas may
+                    eventually be viewed on a much smaller screen.
+                </p>
+
+                <p>
+                    Onyx currently addresses this through a
+                    viewport-based scaling system.
+                </p>
+
+                <p>
+                    Each exported section has a defined design
+                    width. When the available viewport becomes
+                    narrower than that width, the section is
+                    proportionally scaled.
+                </p>
+
+                <pre><code>const scale = Math.min(
+    1,
+    document.documentElement.clientWidth / width
+);</code></pre>
+
+                <p>
+                    The section's visual scale and its parent
+                    container's height are then adjusted to
+                    preserve the intended proportions.
+                </p>
+
+                <p>
+                    This calculation runs when the website first
+                    loads and whenever the browser window changes
+                    size.
+                </p>
+
+                <p>
+                    The current implementation uses proportional
+                    scaling rather than a traditional responsive
+                    layout that rearranges individual elements.
+                    This preserves the design but can make content
+                    smaller on narrow screens.
+                </p>
+
+                <h2 id="code-ownership">
+                    05 &mdash; Ownership of the Finished Product
+                </h2>
+
+                <p>
+                    One of the most important aspects of the
+                    Onyx export system is its output format.
+                </p>
+
+                <p>
+                    Instead of requiring users to maintain a
+                    connection to the visual editor, Onyx generates
+                    a standalone HTML document containing the
+                    website's markup, styling, and supporting
+                    JavaScript.
+                </p>
+
+                <p>
+                    Users can take that document and:
+                </p>
+
+                <ul>
+                    <li>Host it through a compatible hosting provider.</li>
+                    <li>Modify the generated source code directly.</li>
+                    <li>Integrate it into another development project.</li>
+                    <li>Maintain a local copy of their website.</li>
+                    <li>Continue development outside of Onyx.</li>
+                </ul>
+
+                <p>
+                    Externally hosted images still depend on their
+                    respective sources being available, but the
+                    exported document itself does not require the
+                    Onyx editor to operate.
+                </p>
+
+                <blockquote>
+                    <p>
+                        Create your website visually.
+                        Own every line of the result.
+                    </p>
+                </blockquote>
+
+                <p>
+                    Visual website creation and code ownership
+                    should complement one another, rather than
+                    being mutually exclusive.
+                </p>
+
+                <h2 id="looking-ahead">
+                    06 &mdash; Looking Ahead
+                </h2>
+
+                <p>
+                    Onyx Website Studio is currently in testing.
+                    As development continues, we will evaluate
+                    the reliability, usability, and flexibility
+                    of both the editor and its export system.
+                </p>
+
+                <p>
+                    The export engine is only one component of
+                    the larger Onyx project, but it represents
+                    an important part of what we want to achieve
+                    with BuiltByBuzz.
+                </p>
+
+                <p>
+                    Making website creation accessible while
+                    allowing users to retain control over
+                    what they create.
+                </p>
+
+                <hr>
+
+                <p>
+                    Thank you for reading the first edition of
+                    Dev Deconstruct.
+                </p>
+
+                <p>
+                    Future editions will explore additional
+                    BuiltByBuzz systems, development challenges,
+                    and the engineering decisions behind them.
+                </p>
+
+                <div class="article-signature">
+                    &mdash; BuiltByBuzz Engineering
+                </div>
+
+            </div>
+
+        </article>
+
+        <!-- Article Navigation -->
+        <nav class="article-navigation" aria-label="Article navigation">
+
+            <a href="/dev-deconstruct/">
+                <span class="direction">Dev Deconstruct</span>
+                <span>&larr; View all editions</span>
+            </a>
+
+        </nav>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+
+        <nav class="footer-links" aria-label="Footer navigation">
+            <a href="/">BuiltByBuzz</a>
+            <a href="https://hosting.builtbybuzz.dev/">Hosting</a>
+            <a href="/dev-deconstruct/">Dev Deconstruct</a>
+        </nav>
+
+        <p>&copy; 2026 BuiltByBuzz. All rights reserved.</p>
+
+        <p>Built with purpose. Designed for everyone.</p>
+
+    </footer>
+
+</body>
+</html>
